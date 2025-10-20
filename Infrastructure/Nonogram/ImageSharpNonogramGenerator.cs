@@ -110,8 +110,8 @@ public class ImageSharpNonogramGenerator : INonogramGenerator
         int length = isRow ? grid.Columns : grid.Rows;
         for (int i = 0; i < length; i++)
         {
-            bool filled = isRow ? grid.Cells[index, i] : grid.Cells[i, index];
-            if (filled) run++;
+            if ((isRow && grid.Cells[index, i]) || (!isRow && grid.Cells[i, index]))
+                run++;
             else if (run > 0)
             {
                 result.Add(run);

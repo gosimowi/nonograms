@@ -14,7 +14,7 @@ public class ImageSharpNonogramRenderingService : INonogramRenderingService
 
     public ImageSharpNonogramRenderingService()
     {
-        // Try to find a monospace font, fallback to first available
+
         var fontFamily = SystemFonts.Collection.Families
             .FirstOrDefault(f => f.Name.Contains("Mono") || f.Name.Contains("Courier") || f.Name.Contains("Consolas"));
 
@@ -28,29 +28,19 @@ public class ImageSharpNonogramRenderingService : INonogramRenderingService
 
     public Stream jpeg(NonogramGrid grid, NonogramClues clues)
     {
-        // Calculate dynamic cell size based on maximum clue value
         int maxClueValue = clues.RowClues
             .Concat(clues.ColumnClues)
             .SelectMany(c => c)
             .DefaultIfEmpty(0)
             .Max();
 
-        // Base cell size is 20, increase by 5 for each digit beyond 1
         int digitCount = maxClueValue.ToString().Length;
         int cellSize = 20 + (digitCount - 1) * 5;
-
-        // Minimum 20, maximum 40 for very large numbers
         cellSize = Math.Max(20, Math.Min(40, cellSize));
-
-        // Calculate maximum clue sizes to determine margins
         int maxRowClueCount = clues.RowClues.Max(rc => rc.Count(n => n > 0)); // Skip zeros
         int maxColClueCount = clues.ColumnClues.Max(cc => cc.Count(n => n > 0)); // Skip zeros
-
-        // With monospace font, each digit has same width
         float charWidth = _font.Size * 0.6f;
         float lineHeight = _font.Size * 1.2f;
-
-        // Calculate maximum text length for row clues
         int maxRowClueTextLength = clues.RowClues
             .Select(rc => string.Join(" ", rc.Where(n => n > 0)))
             .Max(s => s.Length);
@@ -64,7 +54,6 @@ public class ImageSharpNonogramRenderingService : INonogramRenderingService
         using var image = new Image<Rgba32>(width, height, Color.White);
         image.Mutate(ctx =>
         {
-            // Draw grid
             for (int r = 0; r <= grid.Rows; r++)
             {
                 int y = marginTop + r * cellSize;
@@ -78,7 +67,6 @@ public class ImageSharpNonogramRenderingService : INonogramRenderingService
                 ctx.Fill(Color.Black, new RectangleF(x - thickness / 2f, marginTop, thickness, grid.Rows * cellSize));
             }
 
-            // Fill cells
             for (int r = 0; r < grid.Rows; r++)
             {
                 for (int c = 0; c < grid.Columns; c++)
@@ -92,7 +80,6 @@ public class ImageSharpNonogramRenderingService : INonogramRenderingService
                 }
             }
 
-            // Draw row clues (left side) - right-aligned using monospace font, skip zeros
             for (int r = 0; r < grid.Rows; r++)
             {
                 var numbers = clues.RowClues[r].Where(n => n > 0).ToList();
@@ -106,7 +93,6 @@ public class ImageSharpNonogramRenderingService : INonogramRenderingService
                 ctx.DrawText(text, _font, Color.Black, new PointF(x, y));
             }
 
-            // Draw column clues (top) - bottom aligned to grid edge, centered horizontally, skip zeros
             for (int c = 0; c < grid.Columns; c++)
             {
                 var numbers = clues.ColumnClues[c].Where(n => n > 0).ToList();
@@ -115,7 +101,6 @@ public class ImageSharpNonogramRenderingService : INonogramRenderingService
                 float centerX = marginLeft + c * cellSize + cellSize / 2f;
                 float bottomY = marginTop - 3;
 
-                // Draw numbers from bottom to top (reversed order)
                 for (int i = numbers.Count - 1; i >= 0; i--)
                 {
                     string text = numbers[i].ToString();
