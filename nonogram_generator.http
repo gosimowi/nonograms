@@ -4,3 +4,39 @@ GET {{nonogram_generator_HostAddress}}/weatherforecast/
 Accept: application/json
 
 ###
+
+POST {{nonogram_generator_HostAddress}}/api/nonogram/generate
+Content-Type: multipart/form-data; boundary=boundary
+
+--boundary
+Content-Disposition: form-data; name="ImageFile"; filename="image.webp"
+Content-Type: image/webp
+
+< ./image.webp
+--boundary
+Content-Disposition: form-data; name="Rows"
+
+80
+--boundary
+Content-Disposition: form-data; name="Columns"
+
+80
+--boundary
+Content-Disposition: form-data; name="Contrast"
+
+1,5
+--boundary
+Content-Disposition: form-data; name="Threshold"
+
+0,4
+--boundary
+Content-Disposition: form-data; name="Brightness"
+
+1
+--boundary
+Content-Disposition: form-data; name="UseEdgeDetection"
+
+true
+--boundary--
+
+###
