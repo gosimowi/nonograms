@@ -10,13 +10,13 @@ namespace NonogramGenerator.Api.Controllers
     [Route("api/[controller]")]
     public class NonogramController : ControllerBase
     {
-        private readonly INonogramGenerator _generator;
-        private readonly INonogramRenderingService _renderer;
+        private readonly INonogramGenerator ngen;
+        private readonly INonogramRenderingService rend;
 
         public NonogramController(INonogramGenerator generator, INonogramRenderingService renderer)
         {
-            _generator = generator;
-            _renderer = renderer;
+            ngen = generator;
+            rend = renderer;
         }
 
         /// <summary>
@@ -36,8 +36,8 @@ namespace NonogramGenerator.Api.Controllers
             using var ms = new MemoryStream();
             await r.ImageFile.CopyToAsync(ms);
             var o = new NonogramGenerationOptions {Contrast = c,Threshold = t,Brightness = b,UseEdgeDetection = u};
-            var (g, gc) = _generator.Generate(ms, r.Rows, r.Columns, o);
-            var jpeg = _renderer.RenderToJpeg(g, gc);
+            var (g, gc) = ngen.process(ms, r.Rows, r.Columns, o);
+            var jpeg = rend.jpeg(g, gc);
             return File(jpeg, "image/jpeg", "nonogram.jpg");
         }
     }

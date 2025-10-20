@@ -22,7 +22,7 @@ public class NonogramRenderingServiceTests
             new List<IReadOnlyList<int>> { new List<int>{1,1}, new List<int>{1} },
             new List<IReadOnlyList<int>> { new List<int>{1}, new List<int>{1}, new List<int>{1} }
         );
-        var stream = _renderer.RenderToJpeg(grid, clues);
+        var stream = _renderer.jpeg(grid, clues);
         Assert.NotNull(stream);
         Assert.True(stream.CanRead);
         Assert.Equal(0, stream.Position); // Should be reset to start
@@ -38,7 +38,7 @@ public class NonogramRenderingServiceTests
             new List<IReadOnlyList<int>> { new List<int>{1} },
             new List<IReadOnlyList<int>> { new List<int>{1} }
         );
-        var stream = _renderer.RenderToJpeg(grid, clues);
+        var stream = _renderer.jpeg(grid, clues);
         var header = new byte[3];
         stream.Read(header,0,3);
         // JPEG starts with 0xFF 0xD8 0xFF

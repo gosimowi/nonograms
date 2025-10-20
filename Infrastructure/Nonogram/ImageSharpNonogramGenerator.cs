@@ -10,10 +10,10 @@ public class ImageSharpNonogramGenerator : INonogramGenerator
 {
     public (NonogramGrid grid, NonogramClues clues) Generate(Stream imageStream, int rows, int columns)
     {
-        return Generate(imageStream, rows, columns, new NonogramGenerationOptions());
+        return process(imageStream, rows, columns, new NonogramGenerationOptions());
     }
 
-    public (NonogramGrid grid, NonogramClues clues) Generate(Stream imageStream, int rows, int columns, NonogramGenerationOptions options)
+    public (NonogramGrid grid, NonogramClues clues) process(Stream imageStream, int rows, int columns, NonogramGenerationOptions options)
     {
         imageStream.Position = 0;
         using var image = Image.Load<Rgba32>(imageStream);
@@ -36,10 +36,10 @@ public class ImageSharpNonogramGenerator : INonogramGenerator
         // Step 4: Calculate optimal crop to maintain aspect ratio
         var targetAspect = (float)columns / rows;
         var sourceAspect = (float)image.Width / image.Height;
-        
+
         int cropWidth = image.Width;
         int cropHeight = image.Height;
-        
+
         if (sourceAspect > targetAspect)
         {
             // Image is wider than target - crop width
