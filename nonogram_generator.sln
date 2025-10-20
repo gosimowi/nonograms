@@ -1,0 +1,51 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.14.36518.9
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "nonogram_generator", "nonogram_generator.csproj", "{FFF8A23C-C9D8-4BC6-AF56-AD09F7832C31}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "NonogramGenerator.Tests", "NonogramGenerator.Tests\NonogramGenerator.Tests.csproj", "{DACDAEB4-2C00-4082-8AF6-8F3D0C846F45}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Debug|x64 = Debug|x64
+		Debug|x86 = Debug|x86
+		Release|Any CPU = Release|Any CPU
+		Release|x64 = Release|x64
+		Release|x86 = Release|x86
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{FFF8A23C-C9D8-4BC6-AF56-AD09F7832C31}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{FFF8A23C-C9D8-4BC6-AF56-AD09F7832C31}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{FFF8A23C-C9D8-4BC6-AF56-AD09F7832C31}.Debug|x64.ActiveCfg = Debug|Any CPU
+		{FFF8A23C-C9D8-4BC6-AF56-AD09F7832C31}.Debug|x64.Build.0 = Debug|Any CPU
+		{FFF8A23C-C9D8-4BC6-AF56-AD09F7832C31}.Debug|x86.ActiveCfg = Debug|Any CPU
+		{FFF8A23C-C9D8-4BC6-AF56-AD09F7832C31}.Debug|x86.Build.0 = Debug|Any CPU
+		{FFF8A23C-C9D8-4BC6-AF56-AD09F7832C31}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{FFF8A23C-C9D8-4BC6-AF56-AD09F7832C31}.Release|Any CPU.Build.0 = Release|Any CPU
+		{FFF8A23C-C9D8-4BC6-AF56-AD09F7832C31}.Release|x64.ActiveCfg = Release|Any CPU
+		{FFF8A23C-C9D8-4BC6-AF56-AD09F7832C31}.Release|x64.Build.0 = Release|Any CPU
+		{FFF8A23C-C9D8-4BC6-AF56-AD09F7832C31}.Release|x86.ActiveCfg = Release|Any CPU
+		{FFF8A23C-C9D8-4BC6-AF56-AD09F7832C31}.Release|x86.Build.0 = Release|Any CPU
+		{DACDAEB4-2C00-4082-8AF6-8F3D0C846F45}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{DACDAEB4-2C00-4082-8AF6-8F3D0C846F45}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{DACDAEB4-2C00-4082-8AF6-8F3D0C846F45}.Debug|x64.ActiveCfg = Debug|Any CPU
+		{DACDAEB4-2C00-4082-8AF6-8F3D0C846F45}.Debug|x64.Build.0 = Debug|Any CPU
+		{DACDAEB4-2C00-4082-8AF6-8F3D0C846F45}.Debug|x86.ActiveCfg = Debug|Any CPU
+		{DACDAEB4-2C00-4082-8AF6-8F3D0C846F45}.Debug|x86.Build.0 = Debug|Any CPU
+		{DACDAEB4-2C00-4082-8AF6-8F3D0C846F45}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{DACDAEB4-2C00-4082-8AF6-8F3D0C846F45}.Release|Any CPU.Build.0 = Release|Any CPU
+		{DACDAEB4-2C00-4082-8AF6-8F3D0C846F45}.Release|x64.ActiveCfg = Release|Any CPU
+		{DACDAEB4-2C00-4082-8AF6-8F3D0C846F45}.Release|x64.Build.0 = Release|Any CPU
+		{DACDAEB4-2C00-4082-8AF6-8F3D0C846F45}.Release|x86.ActiveCfg = Release|Any CPU
+		{DACDAEB4-2C00-4082-8AF6-8F3D0C846F45}.Release|x86.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {27AFD7E8-23DB-4D05-BCCE-BD220FE28BAB}
+	EndGlobalSection
+EndGlobal
