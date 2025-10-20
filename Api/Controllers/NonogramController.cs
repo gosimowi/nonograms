@@ -2,6 +2,7 @@ using Microsoft.AspNetCore.Mvc;
 using NonogramGenerator.Domain.Nonogram.Services;
 using NonogramGenerator.Application.Nonogram.Services;
 using NonogramGenerator.Api.Models;
+using NonogramGenerator.Domain.Nonogram.Models;
 
 namespace NonogramGenerator.Api.Controllers;
 
@@ -34,7 +35,16 @@ public class NonogramController : ControllerBase
 
         using var ms = new MemoryStream();
         await request.ImageFile.CopyToAsync(ms);
-        var (grid, clues) = _generator.Generate(ms, request.Rows, request.Columns);
+
+        var options = new NonogramGenerationOptions
+        {
+            Contrast = request.Contrast,
+            Threshold = request.Threshold,
+            Brightness = request.Brightness,
+            UseEdgeDetection = request.UseEdgeDetection
+        };
+
+        var (grid, clues) = _generator.Generate(ms, request.Rows, request.Columns, options);
         var jpeg = _renderer.RenderToJpeg(grid, clues);
         return File(jpeg, "image/jpeg", "nonogram.jpg");
     }

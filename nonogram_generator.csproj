@@ -19,11 +19,5 @@
     <Compile Remove="NonogramGenerator.Tests\**\*.cs" />
     <None Include="NonogramGenerator.Tests\**\*.cs" />
   </ItemGroup>
-  <ItemGroup>
-    <Folder Include="NonogramGenerator.Core\Application\Nonogram\Services\" />
-    <Folder Include="NonogramGenerator.Core\Domain\Nonogram\Models\" />
-    <Folder Include="NonogramGenerator.Core\Domain\Nonogram\Services\" />
-    <Folder Include="NonogramGenerator.Core\Infrastructure\Nonogram\" />
-  </ItemGroup>
 
 </Project>
