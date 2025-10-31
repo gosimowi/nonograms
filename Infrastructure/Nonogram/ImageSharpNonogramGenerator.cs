@@ -8,6 +8,16 @@ namespace NonogramGenerator.Infrastructure.Nonogram;
 
 public class ImageSharpNonogramGenerator : INonogramGenerator
 {
+    private const float BrightnessThreshold = 0.01f;
+    private const float ContrastThreshold = 0.01f;
+    private const float ContrastMargin = 1.0f;
+
+    private const float LuminanceThreshold = 0.5f;
+    private const float LuminanceRFactor = 0.299f;
+    private const float LuminanceGFactor = 0.587f;
+    private const float LuminanceBFactor = 0.114f;
+    private const float FullLuminance = 255f;
+
     public (NonogramGrid grid, NonogramClues clues) Generate(Stream imageStream, int rows, int columns)
     {
         return process(imageStream, rows, columns, new NonogramGenerationOptions());
@@ -22,13 +32,13 @@ public class ImageSharpNonogramGenerator : INonogramGenerator
         image.Mutate(ctx => ctx.Grayscale());
 
         // Step 2: Adjust brightness if needed
-        if (Math.Abs(options.Brightness) > 0.01f)
+        if (Math.Abs(options.Brightness) > BrightnessThreshold)
         {
             image.Mutate(ctx => ctx.Brightness(options.Brightness));
         }
 
         // Step 3: Increase contrast to make features more distinct
-        if (Math.Abs(options.Contrast - 1.0f) > 0.01f)
+        if (Math.Abs(options.Contrast - ContrastMargin) > ContrastThreshold)
         {
             image.Mutate(ctx => ctx.Contrast(options.Contrast));
         }
@@ -82,8 +92,8 @@ public class ImageSharpNonogramGenerator : INonogramGenerator
             for (int c = 0; c < columns; c++)
             {
                 var pixel = image[c, r];
-                var luminance = (0.299f * pixel.R + 0.587f * pixel.G + 0.114f * pixel.B) / 255f;
-                cells[r, c] = luminance < 0.5f;
+                var luminance = (LuminanceRFactor * pixel.R + LuminanceGFactor * pixel.G + LuminanceBFactor * pixel.B) / FullLuminance;
+                cells[r, c] = luminance < LuminanceThreshold;
             }
         }
 
@@ -110,7 +120,10 @@ public class ImageSharpNonogramGenerator : INonogramGenerator
         int length = isRow ? grid.Columns : grid.Rows;
         for (int i = 0; i < length; i++)
         {
-            if ((isRow && grid.Cells[index, i]) || (!isRow && grid.Cells[i, index]))
+            var isInRow = grid.Cells[index, i];
+            var isInColumn = grid.Cells[i, index];
+
+            if (ShouldIncreaseRun(isRow, isInRow, isInColumn))
                 run++;
             else if (run > 0)
             {
@@ -122,4 +135,6 @@ public class ImageSharpNonogramGenerator : INonogramGenerator
         if (result.Count == 0) result.Add(0);
         return result;
     }
+
+    private bool ShouldIncreaseRun(bool isRow, bool isInRow, bool isInColumn) => (isRow && isInRow) || (!isRow && isInColumn);
 }

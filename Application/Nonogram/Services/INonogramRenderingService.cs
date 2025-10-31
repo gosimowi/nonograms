@@ -4,5 +4,5 @@ namespace NonogramGenerator.Application.Nonogram.Services;
 
 public interface INonogramRenderingService
 {
-    Stream jpeg(NonogramGrid grid, NonogramClues clues);
+    Stream RenderNonogramToJpegStream(NonogramGrid grid, NonogramClues clues);
 }

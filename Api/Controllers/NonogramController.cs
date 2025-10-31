@@ -1,3 +1,4 @@
+using Microsoft.AspNetCore.Components.Forms;
 using Microsoft.AspNetCore.Mvc;
 using NonogramGenerator.Domain.Nonogram.Services;
 using NonogramGenerator.Application.Nonogram.Services;
@@ -10,13 +11,13 @@ namespace NonogramGenerator.Api.Controllers;
 [Route("api/[controller]")]
 public class NonogramController : ControllerBase
 {
-    private readonly INonogramGenerator ngen;
-    private readonly INonogramRenderingService rend;
+    private readonly INonogramGenerator _generator;
+    private readonly INonogramRenderingService _renderService;
 
     public NonogramController(INonogramGenerator generator, INonogramRenderingService renderer)
     {
-        ngen = generator;
-        rend = renderer;
+        _generator = generator;
+        _renderService = renderer;
     }
 
     /// <summary>
@@ -25,20 +26,50 @@ public class NonogramController : ControllerBase
     [HttpPost("generate")]
     [Consumes("multipart/form-data")]
     [Produces("image/jpeg")]
-    public async Task<IActionResult> Generate([FromForm] GenerateNonogramRequest r)
+    public async Task<IActionResult> Generate([FromForm] GenerateNonogramRequest request)
     {
-        var c = r.Contrast; var t = r.Threshold;
-        var b = r.Brightness; var u = r.UseEdgeDetection;
-        var i = r.ImageFile; var rr = r.Rows; var cc = r.Columns;
-        if (rr <= 0 || cc <= 0)
-            return BadRequest("Invalid grid dimensions.");
-        if (i == null || i.Length == 0)
-            return BadRequest("Image file is required.");
+        if (!Validate(request, out var errorMessage))
+            return BadRequest(new { Error = errorMessage });
+
+        var imageFile = request.ImageFile;
+        var rows = request.Rows;
+        var columns = request.Columns;
+
         using var ms = new MemoryStream();
-        await i.CopyToAsync(ms);
-        var o = new NonogramGenerationOptions { Contrast = c, Threshold = t, Brightness = b, UseEdgeDetection = u };
-        var (g, gc) = ngen.process(ms, rr, cc, o);
-        var jpeg = rend.jpeg(g, gc);
-        return File(jpeg, "image/jpeg", "nonogram.jpg");
+        await imageFile.CopyToAsync(ms);
+
+        var options = new NonogramGenerationOptions
+        {
+            Contrast = request.Contrast,
+            Threshold = request.Threshold,
+            Brightness = request.Brightness,
+            UseEdgeDetection = request.UseEdgeDetection
+        };
+        var (grid, gridColor) = _generator.process(ms, rows, columns, options);
+        var jpegStream = _renderService.RenderNonogramToJpegStream(grid, gridColor);
+        return File(jpegStream, "image/jpeg", "nonogram.jpg");
+    }
+
+    private bool Validate(GenerateNonogramRequest request, out string errorMessage)
+    {
+        var validations = new List<(bool, string)>
+        {
+            (request.Rows <= 0 || request.Columns <= 0, "Invalid grid dimensions."),
+            (request.ImageFile == null || request.ImageFile.Length == 0, "Image file is required."),
+            (request.Contrast is < 0.1f or > 10.0f, "Contrast must be between 0.1 and 10.0."),
+            (request.Threshold is < 0.0f or > 1.0f, "Threshold must be between 0.0 and 1.0."),
+            (request.Brightness is < -1.0f or > 1.0f, "Brightness must be between -1.0 and 1.0.")
+        };
+
+        foreach (var (condition, error) in validations)
+        {
+            if (condition) continue;
+
+            errorMessage = error;
+            return false;
+        }
+
+        errorMessage = string.Empty;
+        return true;
     }
 }
